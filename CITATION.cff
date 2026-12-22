@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "Linear-Sized Containers, Partition Universality, and Size-Ramsey Numbers of Bounded-Degree Uniform Hypergraphs"
+version: "1.0.0"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "Campos, Dahia, Marciano, and Mota recently used containers for linear-sized graphs to prove sharp partition universality in G(N, p) and new size-Ramsey bounds for bounded-degree graphs. We prove the k-uniform analogue for every k ≥ 3. For every k-graph H on at most n vertices with maximum degree Δ and k-density at most θ ≥ 1/(k − 1), we construct containers for H-free k-graphs on N ≥ Cn vertices with fingerprints of size O(N^(k − 1/θ) (log N)^2). Consequently, if p ≥ C N^(−1/θ) (log N)^2, then with high probability every t-colouring of G^(k)(N, p) has a colour class containing all such H; for a positive-density set of degrees Δ the logarithm disappears at the top threshold. We compute the extremal k-density of bounded-degree k-graphs exactly, and we show that every n-vertex k-graph H with Δ(H) ≤ Δ has size-Ramsey number at most n^(k − k/Δ + o(1)), which matches the standard counting lower bound for universality in the exponent. The mechanism is a lift of H to a sparse higher-uniformity hypergraph inside random cliques."
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/hypergraph-k-density-partition-universality-and-size-ramsey"
+date-released: "2026-12-22"
+doi: "10.5281/zenodo.25516210"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25516210"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "hypergraph containers"
+  - "partition universality"
+  - "random hypergraphs"
+  - "size-Ramsey numbers"
+  - "k-density"
+  - "hypergraph regularity"
+references:
+  - type: article
+    title: "Size-Ramsey for bounded-degree graphs via containers"
+    authors:
+      - given-names: "Marcelo"
+        family-names: "Campos"
+      - given-names: "Gabriel"
+        family-names: "Dahia"
+      - given-names: "João Pedro"
+        family-names: "Marciano"
+      - given-names: "Guilherme O."
+        family-names: "Mota"
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2612.15401"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2612.15401"

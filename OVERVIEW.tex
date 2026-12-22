@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=green!40!black,urlcolor=blue!45!black]{hyperref}
+\pagestyle{empty}
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.6ex \@plus .5ex \@minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\newcommand{\mk}{m_{(k)}}
+\newcommand{\tmax}{\theta_{\max}}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries Overview: Linear-Sized Containers, Partition Universality, and\\[2pt] Size-Ramsey Numbers of Bounded-Degree Uniform Hypergraphs}\\[6pt]
+Linh V. H. Le
+\end{center}
+\vspace{-1ex}
+
+\paragraph{The problem.} Campos, Dahia, Marciano, and Mota (arXiv:2612.15401) proved, for graphs, sharp partition universality of $G(N,p)$ at $p \ge CN^{-2/(\Delta+2)}$, an $m_2$-density random Ramsey theorem for linear-sized targets, and new size-Ramsey bounds for bounded-degree graphs. For $k \ge 3$, the best previous linear-sized result was partition universality of $G^{(k)}(N,p)$ at $p = N^{-1/\Delta+\mu}$ (Allen, B\"ottcher, and Mergoni Cecchelli, EUROCOMB'23).
+
+\paragraph{Sharpest results.} Fix $k\ge3$, $\Delta\ge2$, $t\ge2$, and let $\mk$ be the $k$-density.
+\begin{itemize}\setlength\itemsep{0pt}\setlength\topsep{2pt}
+  \item \emph{Containers.} Fix a $k$-graph $F$, $\alpha>0$, and $\theta\ge\frac1{k-1}$. For every $H \subseteq F[n]$ with $\Delta(H)\le\Delta$ and $\mk(H)\le\theta$, the $H$-free $k$-graphs on $N\ge Cn$ vertices are covered by containers that are $\alpha\binom Nk$-close to $F$-free, with fingerprints of size $O(N^{k-1/\theta}(\log N)^2)$. Both the floor $\frac{1}{k-1}$ and the exponent are sharp.
+  \item \emph{Partition universality.} If $p\ge CN^{-1/\theta}(\log N)^2$, then with high probability every $t$-colouring of $G^{(k)}(N,p)$ has a colour class containing all such $H$ on at most $n$ vertices. At the top threshold $N^{-1/\tmax(k,\Delta)}$ the logarithm disappears for a set of degrees of density $\delta(k)=k^{-2}\sum_{a=0}^{k-1}\gcd(k,a)$, which exceeds $1/k$.
+  \item \emph{Extremal densities.} The top density $\tmax(k,\Delta)$ has an exact finite-window formula and satisfies $\tmax(k,\Delta)=\frac\Delta k+((k-1)!)^{-1/(k-1)}\Delta^{(k-2)/(k-1)}+O_k(\Delta^{(k-3)/(k-1)})$. Hence the threshold $N^{-1/\tmax(k,\Delta)}$ improves the exponent saving $1/\Delta$ of Allen, B\"ottcher, and Mergoni Cecchelli by a factor $k-o(1)$.
+  \item \emph{Size-Ramsey.} Every $n$-vertex $k$-graph $H$ with $\Delta(H)\le\Delta$ satisfies
+  \[
+    \boxed{\ \hat r^{(k)}_t(H) \le n^{\,k-\frac{k}{\Delta}+o(1)},\ }
+  \]
+  and the standard counting bound shows that every $k$-graph containing all such $H$ has $\Omega(n^{k-k/\Delta})$ edges.
+\end{itemize}
+
+\paragraph{Avoiding supersaturation.} The Campos--Cheng container lemma returns, for each container $X$, a light family $\mathcal Y$ of partial copies covering all copies of $H$ in $X$. If $X$ is far from $F$-free, we find a copy of $H$ avoiding $\mathcal Y$. The embedding lives in a regular complex given by the R\"odl--Schacht regularity lemma and the counting lemmas of Cooley, Fountoulakis, K\"uhn, and Osthus (CFKO); it starts from an actual copy of $F$ with one sub-cluster per vertex of $F$, and adds one vertex at a time, subtracting only the extensions that complete a member of $\mathcal Y$. Pinning one vertex of each such member cancels exactly one factor of the cluster size.
+
+\paragraph{Dense-block lift.} For size-Ramsey, the host is a union of random $q$-cliques (an idea of Dragani\'c and Petrova), each containing a monochromatic $r_0$-clique. Pick $\theta_2>\Delta/k$. We merge the edges of $H$ into blocks $V_j$ of at most $s = s(k,\Delta,\theta_2)$ vertices and pad each block with new vertices to an $r_0$-set. This gives an $r_0$-graph $H^{(r_0)}$ whose $r_0$-density is at most $\theta^{(r_0)}$, where $r_0 - 1/\theta^{(r_0)} = k-1/\theta_2$. Embedding it through the monochromatic $r_0$-cliques and letting $\theta_2 \downarrow \Delta/k$ brings the edge count of the host to $n^{k-k/\Delta+o(1)}$.
+\begin{center}\vspace{-1ex}
+\begin{tikzpicture}[node distance=5mm and 9mm, box/.style={draw=blue!45!black, rounded corners, inner sep=4pt, align=center, font=\small}, >=Stealth]
+  \node[box] (H) {$H$: $k$-graph\\$\Delta(H)\le\Delta$};
+  \node[box, right=of H] (B) {blocks $V_j$\\$|V_j|\le s$};
+  \node[box, right=of B] (L) {$H^{(r_0)}$: $r_0$-graph\\$m_{(r_0)}\le\theta^{(r_0)}$};
+  \node[box, right=of L] (C) {$r_0$-containers\\with few edges};
+  \draw[->] (H) -- (B); \draw[->] (B) -- (L); \draw[->] (L) -- (C);
+\end{tikzpicture}\vspace{-1ex}
+\end{center}
+
+\paragraph{Trust boundary.} Proved analytically in prose, with no computer-assisted steps; not formalized in Lean. External inputs: R\"odl--Schacht regularity, the CFKO counting and extension lemmas, and the Campos--Cheng container lemma (arXiv:2612.07914).
+
+\end{document}
