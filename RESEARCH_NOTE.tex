@@ -63,7 +63,7 @@
 \begin{document}
 
 \begin{abstract}
-Campos, Dahia, Marciano, and Mota recently used containers for linear-sized graphs to prove sharp partition universality in $G(N,p)$ and new size-Ramsey bounds for bounded-degree graphs. We prove the $k$-uniform analogue for every $k \ge 3$. For every $k$-graph $H$ on at most $n$ vertices with maximum degree $\Delta$ and $k$-density at most $\theta \ge 1/(k-1)$, we construct containers for $H$-free $k$-graphs on $N \ge Cn$ vertices with fingerprints of size $O(N^{k-1/\theta}(\log N)^2)$. Consequently, if $p \ge C N^{-1/\theta}(\log N)^2$, then with high probability every $t$-colouring of $G^{(k)}(N,p)$ has a colour class containing all such $H$; for a positive-density set of degrees $\Delta$ the logarithm disappears at the top threshold. We compute the extremal $k$-density of bounded-degree $k$-graphs exactly, and we show that every $n$-vertex $k$-graph $H$ with $\Delta(H) \le \Delta$ has size-Ramsey number at most $n^{k-k/\Delta+o(1)}$, which matches the standard counting lower bound for universality in the exponent. The mechanism is a lift of $H$ to a sparse higher-uniformity hypergraph inside random cliques.
+Campos, Dahia, Marciano, and Mota recently used containers for linear-sized graphs to prove sharp partition universality in $G(N,p)$ and new size-Ramsey bounds for bounded-degree graphs. We prove the $k$-uniform analogue for every $k \ge 3$. For every $k$-graph $H$ on at most $n$ vertices with maximum degree $\Delta$ and $k$-density at most $\theta \ge 1/(k-1)$, we construct containers for $H$-free $k$-graphs on $N \ge Cn$ vertices with fingerprints of size $O(N^{k-1/\theta}(\log N)^2)$. Consequently, if $p \ge C N^{-1/\theta}(\log N)^2$, then with high probability every $t$-colouring of $G^{(k)}(N,p)$ has a colour class containing all such $H$; for a positive-density set of degrees $\Delta$ the logarithm disappears at the top threshold. We compute the extremal $k$-density of bounded-degree $k$-graphs exactly, and we show that, for fixed $k \ge 3$, $\Delta \ge 2$, and $t \ge 2$, every $n$-vertex $k$-graph $H$ with $\Delta(H) \le \Delta$ has size-Ramsey number at most $n^{k-k/\Delta+o(1)}$, which matches the standard counting lower bound for universality in the exponent. The mechanism is a lift of $H$ to a sparse higher-uniformity hypergraph inside random cliques.
 \end{abstract}
 
 \maketitle
@@ -191,7 +191,7 @@ Fix integers $k \ge 3$, $\Delta \ge 2$, and $t \ge 2$.
 Since $\Delta/k < \tmax(k,\Delta)$, the exponent in~\eqref{eq:sizeramsey} is strictly smaller than the exponent $k - 1/\tmax(k,\Delta)$ obtained from $\Gk(N,p)$. Proposition~\ref{prop:lowerbound}, the standard counting argument (see~\cite{Nenadov2024}), shows that every $(n,\Delta)$-universal $k$-graph has $\Omega(n^{k-k/\Delta})$ edges, so the exponent $k - k/\Delta$ cannot be improved by any partition universality argument.
 
 \begin{remark}[The graph case]\label{rem:graphs}
-Theorem~\ref{thm:sizeramsey}(a) and Lemma~\ref{lem:lift} are stated for $k \ge 3$, but we have not found a step of their proofs that fails at $k = 2$. Theorem~\ref{thm:containers} is applied only at uniformity $r_0 \ge 5$, where its floor reads $1/\theta_2 \le k-1$; at $k = 2$ this holds because $\theta_2 > \Delta/2 \ge 1$. The bound $\mu > 8N\ln N$ in the proof of part~(a) needs only $k-1/\theta_2 > 1$ and $N \ge C_0$ with $C_0$ large, which also holds at $k = 2$. Formally, the same argument therefore gives $\hat r_t(H) \le n^{2-2/\Delta+o(1)}$ for every $n$-vertex graph $H$ with $\Delta(H) \le \Delta$ and $\Delta \ge 3$. This would strictly improve the exponent $2-1/\tnr(2,\Delta)$ of~\cite[Theorem~1.1]{CDMM2026} and match the universality exponent $2-2/\Delta$. Since this goes well beyond~\cite{CDMM2026}, we do not claim it here; it needs its own check of Lemma~\ref{lem:lift} and of the $r_0$-uniform application of Theorem~\ref{thm:containers} at $k = 2$.
+Theorem~\ref{thm:sizeramsey}(a) and Lemma~\ref{lem:lift} are stated for $k \ge 3$, but we have not found a step of their proofs that fails at $k = 2$. Theorem~\ref{thm:containers} is applied only at uniformity $r_0 \ge 5$, where its floor reads $1/\theta_2 \le k-1$; at $k = 2$ this holds because $\theta_2 > \Delta/2 \ge 1$. The bound $\mu > 8N\ln N$ in the proof of part~(a) needs only $k-1/\theta_2 > 1$ and $N \ge C_0$ with $C_0$ large, which also holds at $k = 2$. Formally, the same argument therefore gives $\hat r_t(H) \le n^{2-2/\Delta+o(1)}$ for every $n$-vertex graph $H$ with $\Delta(H) \le \Delta$ and $\Delta \ge 3$. This would strictly improve the exponent $2-1/\tnr(2,\Delta)$ of~\cite[Theorem~1.1]{CDMM2026} and match the universality exponent $2-2/\Delta$. Since this goes well beyond~\cite{CDMM2026}, we do not claim it here; the $k = 2$ graph case is carried out separately in the companion note~\cite{Le2026Optimal} (see also the companion-papers paragraph at the end of this section).
 \end{remark}
 
 \subsection{Proof architecture}
@@ -203,6 +203,9 @@ For graphs, Campos, Dahia, Marciano, and Mota~\cite[Lemma~1.6]{CDMM2026} prove t
 A short weight computation (Lemma~\ref{lem:weight}) shows that, for every $\theta \ge \frac1{k-1}$, the covers produced by the container lemma satisfy the count hypothesis of Theorem~\ref{thm:supersat}; this gives Theorem~\ref{thm:containers}. Containers for the $H$-free colour classes, which are close to $K_{r_*}^{(k)}$-free, together with a Ramsey--Tur\'an count (Lemma~\ref{lem:ramseyturan}), then give Theorems~\ref{thm:universality} and~\ref{thm:logfree}. Theorem~\ref{thm:extremal}, proved by a degree-variance swap (Lemma~\ref{lem:swap}), evaluates $\tmax$ and characterizes $\Rreg$; this is what lets Lemma~\ref{lem:peeling} split off the extremal pieces as bounded components. Proposition~\ref{prop:lowerbound} is an independent counting bound.
 
 For Theorem~\ref{thm:sizeramsey} the host is a union of random $q$-cliques, as in~\cite{DP2025,CDMM2026}. Each $q$-clique carries a monochromatic $r_0$-clique, and these monochromatic $r_0$-sets form an auxiliary $r_0$-graph for each colour. We lift the target $H$ to a sparse $r_0$-partite $r_0$-graph $H^{(r_0)}$ whose edges are padded dense blocks of $H$, and we embed $H^{(r_0)}$ into the auxiliary $r_0$-graph. At uniformity $r_0$, the containers only need to be close to edgeless.
+
+\paragraph{Companion papers and shared material.}
+This note shares core proof machinery with our companion note~\cite{Le2026Optimal}, which carries out the optimal-exponent partition universality and size-Ramsey argument including the graph case $k = 2$ (yielding $n^{4/3+o(1)}$ for cubic graphs). Specifically, the following components are shared between the two notes: the dense-block lift (Lemma~\ref{lem:lift}), the CFKO three-shell avoiding embedding and supersaturation argument (Proposition~\ref{prop:embedding} and Theorem~\ref{thm:supersat}), the Campos--Cheng weight-to-count container lemma and resulting container theorem (Lemma~\ref{lem:weight} and Theorem~\ref{thm:containers}), the random $q$-clique percolation proof (Theorem~\ref{thm:sizeramsey}), and the counting lower bound (Proposition~\ref{prop:lowerbound}). For complementary spanning $1$-density universality results using a $\delta$-free cover-probability inequality rather than $\mk$-density containers for linear-sized targets, see~\cite{Le2026OneDensity} for graphs and~\cite{Le2026Spanning} for $k$-uniform hypergraphs.
 
 \section{Avoiding embeddings in dense \texorpdfstring{$k$}{k}-graphs}\label{sec:embedding}
 
@@ -709,6 +712,21 @@ Forum Math.\ Sigma \textbf{5} (2017), e28.
 Y.~Kohayakawa, V.~R\"odl, M.~Schacht, and E.~Szemer\'edi,
 \emph{Sparse partition universal graphs for graphs of bounded degree},
 Adv.\ Math.\ \textbf{226} (2011), no.~6, 5041--5065.
+
+\bibitem{Le2026OneDensity}
+L.~V.~H.~Le,
+\emph{A $\delta$-free cover-probability inequality and spanning $1$-density universality in random graphs},
+preprint, Hexagon~2612.04122, \href{https://doi.org/10.5281/zenodo.25362255}{doi:10.5281/zenodo.25362255}, 2026.
+
+\bibitem{Le2026Optimal}
+L.~V.~H.~Le,
+\emph{Partition universality at the optimal exponent $k-k/\Delta$ and size-Ramsey numbers of cubic graphs below $n^{3/2}$},
+preprint, Hexagon~2612.06258, \href{https://doi.org/10.5281/zenodo.25538898}{doi:10.5281/zenodo.25538898}, 2026.
+
+\bibitem{Le2026Spanning}
+L.~V.~H.~Le,
+\emph{Simultaneous rainbow and uncoloured spanning $1$-density universality in random $k$-uniform hypergraphs},
+preprint, Hexagon~2612.04123, \href{https://doi.org/10.5281/zenodo.25365181}{doi:10.5281/zenodo.25365181}, 2026.
 
 \bibitem{Nenadov2024}
 R.~Nenadov,
