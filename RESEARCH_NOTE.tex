@@ -63,7 +63,7 @@
 \begin{document}
 
 \begin{abstract}
-Campos, Dahia, Marciano, and Mota recently used containers for linear-sized graphs to prove sharp partition universality in $G(N,p)$ and new size-Ramsey bounds for bounded-degree graphs. We prove the $k$-uniform analogue for every $k \ge 3$. For every $k$-graph $H$ on at most $n$ vertices with maximum degree $\Delta$ and $k$-density at most $\theta \ge 1/(k-1)$, we construct containers for $H$-free $k$-graphs on $N \ge Cn$ vertices with fingerprints of size $O(N^{k-1/\theta}(\log N)^2)$. Consequently, if $p \ge C N^{-1/\theta}(\log N)^2$, then with high probability every $t$-colouring of $G^{(k)}(N,p)$ has a colour class containing all such $H$; for a positive-density set of degrees $\Delta$ the logarithm disappears at the top threshold. We compute the extremal $k$-density of bounded-degree $k$-graphs exactly, and we show that, for fixed $k \ge 3$, $\Delta \ge 2$, and $t \ge 2$, every $n$-vertex $k$-graph $H$ with $\Delta(H) \le \Delta$ has size-Ramsey number at most $n^{k-k/\Delta+o(1)}$, which matches the standard counting lower bound for universality in the exponent. The mechanism is a lift of $H$ to a sparse higher-uniformity hypergraph inside random cliques.
+Campos, Dahia, Marciano, and Mota proved sharp partition universality thresholds and new size-Ramsey bounds for bounded-degree graphs via containers for linear-sized graphs. We prove the $k$-uniform analogue for every $k \ge 3$. For $k$-graphs $H$ on at most $n$ vertices with maximum degree $\Delta$ and $k$-density at most $\theta \ge 1/(k-1)$, the $H$-free $k$-graphs on $N \ge Cn$ vertices admit containers with fingerprints of size $O(N^{k-1/\theta}\min(e(H),(\log N)^2))$. Hence, if $p \ge CN^{-1/\theta}\min(n,(\log N)^2)$, then with probability $1-e^{-\Omega(N^kp)}$ every $t$-colouring of $G^{(k)}(N,p)$ has a colour class containing all such $H$; for a positive-density set of degrees $\Delta$ the logarithm vanishes at the top threshold. We compute the extremal $k$-density of $\Delta$-bounded $k$-graphs exactly. For fixed $k \ge 3$, $\Delta \ge 2$, and $t \ge 2$, every $n$-vertex $k$-graph with maximum degree $\Delta$ has size-Ramsey number at most $n^{k-k/\Delta+o(1)}$, matching the counting bound for universality. The key step lifts $H$ to a sparse higher-uniformity hypergraph inside random cliques.
 \end{abstract}
 
 \maketitle
@@ -93,7 +93,7 @@ with $\max\emptyset := 0$. Two edges span at most $2k$ vertices, so every $k$-gr
 
 For a $k$-graph $F$, the blow-up $F[n]$ replaces each vertex by $n$ copies and each edge by all $n^k$ transversal edges. Thus $H \subseteq F[n]$ means that there is a homomorphism $\psi\colon V(H) \to V(F)$ that maps each edge bijectively onto an edge and has fibres of size at most $n$. An $N$-vertex $k$-graph $X$ is \emph{$m$-close to $F$-free} if deleting at most $m$ edges makes it $F$-free. We write $\Gk(N,p)$ for the binomial random $k$-graph, $R_t^{(k)}(r)$ for the $t$-colour Ramsey number of $K_r^{(k)}$, and $\hat r_t^{(k)}(H)$ for the $t$-colour $k$-uniform size-Ramsey number.
 
-For $N \ge q \ge k$ and $\tilde p \in [0,1]$, the \emph{random $q$-clique $k$-graph} $G^{(k)}_{\mathrm{clique}}(N,q,\tilde p)$ is the union of the $k$-cliques $\binom{Q}{k}$ over a random family $\cA \subseteq \binom{[N]}{q}$ that contains each $q$-set independently with probability $\tilde p$. In $\Gk(N,p)$, the edge density must be pushed up to $N^{-1/\tmax(k,\Delta)}$ to accommodate the densest bounded subgraphs of $H$, leaving a gap above the average density $\Delta/k$ (and hence the counting lower bound $n^{k-k/\Delta}$). Placing whole $q$-cliques at once hides every dense piece inside a single clique (where each $t$-colouring produces a monochromatic $r_0$-clique), dropping the required edge density to $N^{-1/\theta_2 + o(1)}$ for any $\theta_2 > \Delta/k$ (see Section~\ref{sec:extremal}). Percolating cliques instead of edges to beat the binomial random-graph barrier for size-Ramsey numbers is due to Dragani\'c and Petrova~\cite[Definition~5.2]{DP2025}, and Campos, Dahia, Marciano, and Mota use it for~\cite[Theorem~1.1]{CDMM2026}. Our model takes all $q$-sets independently rather than the cliques of a Wilson decomposition.
+For $N \ge q \ge k$ and $\tilde p \in [0,1]$, the \emph{random $q$-clique $k$-graph} $G^{(k)}_{\mathrm{clique}}(N,q,\tilde p)$ is the union of the $k$-cliques $\binom{Q}{k}$ over a random family $\cA \subseteq \binom{[N]}{q}$ that contains each $q$-set independently with probability $\tilde p$. Percolating cliques instead of edges to beat the binomial random-graph barrier for size-Ramsey numbers is due to Dragani\'c and Petrova~\cite[Definition~5.2]{DP2025}, and Campos, Dahia, Marciano, and Mota use it for~\cite[Theorem~1.1]{CDMM2026}. Our model takes all $q$-sets independently rather than the cliques of a Wilson decomposition.
 
 For $k,\Delta \ge 2$, define the extremal $k$-densities
 \begin{align*}
@@ -167,7 +167,7 @@ and set $\frac{e-1}{v-k} := 0$ when $e \le 1$. Let $v_0 \ge k$ be maximal with $
 \end{enumerate}
 \end{theorem}
 
-At $k = 2$, the value $1/\tnr(2,\Delta)$ is exactly the exponent saving $\frac{2(\Delta-1)}{\Delta^2+\Delta-4}$ of \cite[Theorem~1.1]{CDMM2026}; Remark~\ref{rem:graphs} compares this with the lift behind Theorem~\ref{thm:sizeramsey}. By~\eqref{eq:asymp}, $\Delta/\tmax(k,\Delta) = k - O_k(\Delta^{-1/(k-1)})$, which is the factor by which Theorems~\ref{thm:universality} and~\ref{thm:logfree} improve the exponent saving $1/\Delta$ of~\cite{ABM2023}.
+At $k = 2$, the value $1/\tnr(2,\Delta)$ is exactly the exponent saving $\frac{2(\Delta-1)}{\Delta^2+\Delta-4}$ of \cite[Theorem~1.1]{CDMM2026}; the companion note~\cite{Le2026Optimal} compares this with the lift behind Theorem~\ref{thm:sizeramsey}. By~\eqref{eq:asymp}, $\Delta/\tmax(k,\Delta) = k - O_k(\Delta^{-1/(k-1)})$, which is the factor by which Theorems~\ref{thm:universality} and~\ref{thm:logfree} improve the exponent saving $1/\Delta$ of~\cite{ABM2023}.
 
 \begin{theorem}[Size-Ramsey numbers]\label{thm:sizeramsey}
 Fix integers $k \ge 3$, $\Delta \ge 2$, and $t \ge 2$.
@@ -188,11 +188,7 @@ Fix integers $k \ge 3$, $\Delta \ge 2$, and $t \ge 2$.
 \end{enumerate}
 \end{theorem}
 
-Since $\Delta/k < \tmax(k,\Delta)$, the exponent in~\eqref{eq:sizeramsey} is strictly smaller than the exponent $k - 1/\tmax(k,\Delta)$ obtained from $\Gk(N,p)$. Proposition~\ref{prop:lowerbound}, the standard counting argument (see~\cite{Nenadov2024}), shows that every $(n,\Delta)$-universal $k$-graph has $\Omega(n^{k-k/\Delta})$ edges, so the exponent $k - k/\Delta$ cannot be improved by any partition universality argument.
-
-\begin{remark}[The graph case]\label{rem:graphs}
-Theorem~\ref{thm:sizeramsey}(a) and Lemma~\ref{lem:lift} are stated for $k \ge 3$, but we have not found a step of their proofs that fails at $k = 2$. Theorem~\ref{thm:containers} is applied only at uniformity $r_0 \ge 5$, where its floor reads $1/\theta_2 \le k-1$; at $k = 2$ this holds because $\theta_2 > \Delta/2 \ge 1$. The bound $\mu > 8N\ln N$ in the proof of part~(a) needs only $k-1/\theta_2 > 1$ and $N \ge C_0$ with $C_0$ large, which also holds at $k = 2$. Formally, the same argument therefore gives $\hat r_t(H) \le n^{2-2/\Delta+o(1)}$ for every $n$-vertex graph $H$ with $\Delta(H) \le \Delta$ and $\Delta \ge 3$. This would strictly improve the exponent $2-1/\tnr(2,\Delta)$ of~\cite[Theorem~1.1]{CDMM2026} and match the universality exponent $2-2/\Delta$. Since this goes well beyond~\cite{CDMM2026}, we do not claim it here; the $k = 2$ graph case is carried out separately in the companion note~\cite{Le2026Optimal} (see also the companion-papers paragraph at the end of this section).
-\end{remark}
+Since $\Delta/k < \tmax(k,\Delta)$, the exponent in~\eqref{eq:sizeramsey} is strictly smaller than the exponent $k - 1/\tmax(k,\Delta)$ obtained from $\Gk(N,p)$. By the standard counting argument for the number of $n$-vertex $k$-graphs of maximum degree $\Delta$ (see~\cite{Nenadov2024}), every $(n,\Delta)$-universal $k$-graph has $\Omega(n^{k-k/\Delta})$ edges, so the exponent $k - k/\Delta$ cannot be improved by any partition universality argument.
 
 \subsection{Proof architecture}
 
@@ -200,12 +196,12 @@ All container-based results rest on one supersaturation statement, Theorem~\ref{
 
 For graphs, Campos, Dahia, Marciano, and Mota~\cite[Lemma~1.6]{CDMM2026} prove this with Szemer\'edi's graph regularity lemma and a one-step induction over neighbourhoods. For $k \ge 3$ this does not carry over, because hypergraph regularity is a hierarchy of levels with densities of very different sizes. We instead work inside a regular complex given by the R\"odl--Schacht regularity lemma~\cite{RodlSchacht2007} and the counting and extension lemmas of Cooley, Fountoulakis, K\"uhn, and Osthus (CFKO)~\cite{CFKO2009}, and embed $H$ one vertex at a time, discarding at each step only the extensions that complete a member of $\cY$.
 
-A short weight computation (Lemma~\ref{lem:weight}) shows that, for every $\theta \ge \frac1{k-1}$, the covers produced by the container lemma satisfy the count hypothesis of Theorem~\ref{thm:supersat}; this gives Theorem~\ref{thm:containers}. Containers for the $H$-free colour classes, which are close to $K_{r_*}^{(k)}$-free, together with a Ramsey--Tur\'an count (Lemma~\ref{lem:ramseyturan}), then give Theorems~\ref{thm:universality} and~\ref{thm:logfree}. Theorem~\ref{thm:extremal}, proved by a degree-variance swap (Lemma~\ref{lem:swap}), evaluates $\tmax$ and characterizes $\Rreg$; this is what lets Lemma~\ref{lem:peeling} split off the extremal pieces as bounded components. Proposition~\ref{prop:lowerbound} is an independent counting bound.
+A short weight computation (Lemma~\ref{lem:weight}) shows that, for every $\theta \ge \frac1{k-1}$, the covers produced by the container lemma satisfy the count hypothesis of Theorem~\ref{thm:supersat}; this gives Theorem~\ref{thm:containers}. Containers for the $H$-free colour classes, which are close to $K_{r_*}^{(k)}$-free, together with a Ramsey--Tur\'an count (Lemma~\ref{lem:ramseyturan}), then give Theorems~\ref{thm:universality} and~\ref{thm:logfree}. Theorem~\ref{thm:extremal}, proved by a degree-variance swap (Lemma~\ref{lem:swap}), evaluates $\tmax$ and characterizes $\Rreg$; this is what lets Lemma~\ref{lem:peeling} split off the extremal pieces as bounded components.
 
 For Theorem~\ref{thm:sizeramsey} the host is a union of random $q$-cliques, as in~\cite{DP2025,CDMM2026}. Each $q$-clique carries a monochromatic $r_0$-clique, and these monochromatic $r_0$-sets form an auxiliary $r_0$-graph for each colour. We lift the target $H$ to a sparse $r_0$-partite $r_0$-graph $H^{(r_0)}$ whose edges are padded dense blocks of $H$, and we embed $H^{(r_0)}$ into the auxiliary $r_0$-graph. At uniformity $r_0$, the containers only need to be close to edgeless.
 
-\paragraph{Companion papers and shared material.}
-This note shares core proof machinery with our companion note~\cite{Le2026Optimal}, which carries out the optimal-exponent partition universality and size-Ramsey argument including the graph case $k = 2$ (yielding $n^{4/3+o(1)}$ for cubic graphs). Specifically, the following components are shared between the two notes: the dense-block lift (Lemma~\ref{lem:lift}), the CFKO three-shell avoiding embedding and supersaturation argument (Proposition~\ref{prop:embedding} and Theorem~\ref{thm:supersat}), the Campos--Cheng weight-to-count container lemma and resulting container theorem (Lemma~\ref{lem:weight} and Theorem~\ref{thm:containers}), the random $q$-clique percolation proof (Theorem~\ref{thm:sizeramsey}), and the counting lower bound (Proposition~\ref{prop:lowerbound}). For complementary spanning $1$-density universality results using a $\delta$-free cover-probability inequality rather than $\mk$-density containers for linear-sized targets, see~\cite{Le2026OneDensity} for graphs and~\cite{Le2026Spanning} for $k$-uniform hypergraphs.
+\medskip\noindent\textbf{Companion papers and shared material.}
+This note shares core proof machinery with our companion note~\cite{Le2026Optimal}, which carries out the optimal-exponent partition universality and size-Ramsey argument including the graph case $k = 2$. There the argument of Theorem~\ref{thm:sizeramsey} gives $\hat r_t(H) \le n^{2-2/\Delta+o(1)}$, improving the exponent $2-1/\tnr(2,\Delta)$ of~\cite[Theorem~1.1]{CDMM2026} (and yielding $n^{4/3+o(1)}$ for cubic graphs). Specifically, the following components are shared between the two notes: the dense-block lift (Lemma~\ref{lem:lift}), the CFKO three-shell avoiding embedding and supersaturation argument (Proposition~\ref{prop:embedding} and Theorem~\ref{thm:supersat}), the Campos--Cheng weight-to-count container lemma and resulting container theorem (Lemma~\ref{lem:weight} and Theorem~\ref{thm:containers}), and the random $q$-clique percolation proof (Theorem~\ref{thm:sizeramsey}). For complementary spanning $1$-density universality results using a $\delta$-free cover-probability inequality rather than $\mk$-density containers for linear-sized targets, see~\cite{Le2026OneDensity} for graphs and~\cite{Le2026Spanning} for $k$-uniform hypergraphs.
 
 \section{Avoiding embeddings in dense \texorpdfstring{$k$}{k}-graphs}\label{sec:embedding}
 
@@ -596,7 +592,7 @@ Two balances keep the lift cheap. Each merged block is denser than $\theta_2 > \
 Let $k\ge3$, $\Delta\ge2$, $\theta_2>\Delta/k$, and let $s$ and $r_0$ be as in Theorem~\ref{thm:sizeramsey}. Put $\theta^{(r_0)} := ((r_0-k)+1/\theta_2)^{-1}$. For every $k$-graph $H$ on $[n]$ with $e(H)\ge1$ and $\Delta(H)\le\Delta$ there is an $r_0$-partite $r_0$-graph $H^{(r_0)}$ on a superset of $[n]$ such that:
 \begin{enumerate}
   \item $1\le e(H^{(r_0)})\le e(H)$, $\Delta(H^{(r_0)})\le\Delta$, and $H^{(r_0)}\subseteq K_{r_0}^{(r_0)}[n_{r_0}]$ with $n_{r_0} := \lceil(1+(r_0-k)\Delta/k)n\rceil$;
-  \item $m_{(r_0)}(H^{(r_0)})\le\theta^{(r_0)}$, and $r_0-1/\theta^{(r_0)} = k-1/\theta_2$;
+  \item $m_{(r_0)}(H^{(r_0)})\le\theta^{(r_0)}$, where $\theta^{(r_0)} > \frac{1}{r_0-1}$ and $r_0-1/\theta^{(r_0)} = k-1/\theta_2$;
   \item if $\phi$ embeds $H^{(r_0)}$ into an $r_0$-graph $\cM$, then $\phi|_{[n]}$ embeds $H$ into the $k$-shadow $\partial_k\cM := \bigcup_{W\in E(\cM)}\binom Wk$.
 \end{enumerate}
 \end{lemma}
@@ -612,7 +608,7 @@ Adding~\eqref{eq:merge} to the invariant for the blocks in $I$ gives the invaria
 
 Each vertex lies in at most $\Delta$ blocks of size at most $s$. So the graph joining two vertices of a common block has maximum degree at most $(s-1)\Delta = r_0-1$, and it has a proper colouring $\chi_0$ with $r_0$ colours, injective on every block. Add to each block $V_j$ a set $D_j$ of $r_0-|V_j|$ new vertices, coloured with the missing colours, and let $f_j := V_j\sqcup D_j$ be the edges of $H^{(r_0)}$.
 
-Property~(a) holds because distinct blocks are distinct, because the $f_j$ are rainbow under $\chi_0$, and because the number of new vertices is at most $(r_0-k)\Delta n/k$. For~(b), let $J\subseteq H^{(r_0)}$ have edge set $\{f_j:j\in I\}$ with $|I|\ge2$. Since~\eqref{eq:merge} fails for $I$,
+Since $\theta_2 > \Delta/k \ge 2/k > 1/(k-1)$, we have $0 < 1/\theta_2 < k-1$, which gives $\theta^{(r_0)} > \frac1{r_0-1}$ and $r_0-1/\theta^{(r_0)} = k-1/\theta_2$. Property~(a) holds because distinct blocks are distinct, because the $f_j$ are rainbow under $\chi_0$, and because the number of new vertices is at most $(r_0-k)\Delta n/k$. For~(b), let $J\subseteq H^{(r_0)}$ have edge set $\{f_j:j\in I\}$ with $|I|\ge2$. Since~\eqref{eq:merge} fails for $I$,
 \[
   v(J)-r_0 \ge (|I|-1)(r_0-k)+\Bigl(|U_I|-k-\sum_{j\in I}(|V_j|-k)\Bigr) \ge (|I|-1)\Bigl(r_0-k+\frac1{\theta_2}\Bigr) = \frac{e(J)-1}{\theta^{(r_0)}}.
 \]
@@ -622,7 +618,7 @@ Property~(c) holds because each $e\in E(H)$ lies in some $V_j\subseteq f_j$.
 \begin{proof}[Proof of Theorem~\ref{thm:sizeramsey}]
 (a) Put $Q_{r_0} := \binom q{r_0}$, $Q_k := \binom qk$, $\alpha := (4tQ_{r_0})^{-1}$, and $\Lambda := \lceil2+(r_0-k)\Delta/k\rceil$. Let $C_{\mathrm{cont}}$ be given by Theorem~\ref{thm:containers} at uniformity $r_0$ with $F = K_{r_0}^{(r_0)}$, and put $C_2 := (1+\Delta)C_{\mathrm{cont}}$. Choose $\beta$ with $\beta\ln(e^22^tQ_{r_0}/\beta)\le\frac14$, and set $C_0 := \max(C_{\mathrm{cont}}\Lambda,q,8,2t\Delta)$ and $C' := \max(tC_2/\beta,8)$. Let $\mu := \binom Nq\tilde p$.
 
-For each $H$ on $[n]$ with $1\le e(H)$ and $\Delta(H)\le\Delta$, Lemma~\ref{lem:lift} gives $H^{(r_0)}$, and Theorem~\ref{thm:containers} gives fingerprints $S_0$ of size at most $C_{\mathrm{cont}}N^{r_0-1/\theta^{(r_0)}}L(N,H^{(r_0)})\le C_2N^{k-1/\theta_2}L(N,n)$. The corresponding containers satisfy $e(X)\le\alpha\binom N{r_0}$, because the only $K_{r_0}^{(r_0)}$-free $r_0$-graph is empty.
+For each $H$ on $[n]$ with $1\le e(H)$ and $\Delta(H)\le\Delta$, Lemma~\ref{lem:lift} gives $H^{(r_0)}$ with $v(H^{(r_0)}) \le n_{r_0} \le \Lambda n \le N/C_{\mathrm{cont}}$. Since $\theta^{(r_0)} > \frac1{r_0-1}$ meets the floor of Theorem~\ref{thm:containers} at uniformity $r_0$, that theorem gives fingerprints $S_0$ of size at most $C_{\mathrm{cont}}N^{r_0-1/\theta^{(r_0)}}L(N,H^{(r_0)})\le C_2N^{k-1/\theta_2}L(N,n)$. The corresponding containers satisfy $e(X)\le\alpha\binom N{r_0}$, because the only $K_{r_0}^{(r_0)}$-free $r_0$-graph is empty.
 
 Let $G := G^{(k)}_{\mathrm{clique}}(N,q,\tilde p)$, and suppose a $t$-colouring $G = G_1\cup\dots\cup G_t$ is bad, with colour class $G_c$ avoiding $H_c$. By the choice of $q$, every activated $q$-set $Q\in\cA$ contains a monochromatic $r_0$-set $M(Q)$ of some colour $c(Q)$. Let $\cM_c$ be the $r_0$-graph of the sets $M(Q)$ with $c(Q) = c$. Then $\partial_k\cM_c\subseteq G_c$, so by Lemma~\ref{lem:lift}(c) the $r_0$-graph $\cM_c$ is $H_c^{(r_0)}$-free. Thus $\cM_c$ has a fingerprint $S_c$ and a container $X_c$ with $e(X_c)\le\alpha\binom N{r_0}$. Let $\cQ_{\mathrm{bad}}$ be the set of $q$-sets containing an edge of some $X_c$. Then
 \[
@@ -641,17 +637,6 @@ For the second bound, fix $\varepsilon>0$ and define $\theta_2 > \Delta/k$ by $1
 Finally, choose $\varepsilon = 1/m(n)$ with $m(n)\to\infty$ so slowly that $\max(2C_{0,1/m},C_{1/m})\le n^{1/m}$. This gives a single sequence of $(n,\Delta,t)$-partition universal $k$-graphs with $n^{1+o(1)}$ vertices and $n^{k-k/\Delta+o(1)}$ edges. Every $t$-colouring of such a $k$-graph has a monochromatic copy of every $H$ with $v(H)\le n$ and $\Delta(H)\le\Delta$, which gives~\eqref{eq:sizeramsey}.
 \end{proof}
 
-\begin{proposition}[Counting lower bound]\label{prop:lowerbound}
-For all $k\ge3$ and $\Delta\ge2$ there is $c_{k,\Delta}>0$ such that every $(n,\Delta)$-universal $k$-graph $G$ with $n\ge k$ has $e(G)\ge c_{k,\Delta}n^{k-k/\Delta}$.
-\end{proposition}
-
-\begin{proof}
-For bounded $n$ a single edge suffices, so let $n$ be large, $m := \lfloor n/k\rfloor$, $n' := km$, and $D := \Delta m$. Unions of $\Delta$ perfect matchings on $[n']$ are $k$-graphs with maximum degree at most $\Delta$, no isolated vertices, and at most $D$ edges. Each such $k$-graph arises from at most $2^{\Delta D}$ tuples of matchings, and there are $\frac{(n')!}{(k!)^mm!}$ perfect matchings. Dividing by $(n')!$ for relabelling, we obtain at least
-\[
-  \frac{((n')!)^{\Delta-1}}{2^{\Delta D}(k!)^D(m!)^\Delta} \ge \Bigl(\frac{k}{2^\Delta k!e^k}(n')^{k-1-k/\Delta}\Bigr)^D
-\]
-pairwise non-isomorphic such $k$-graphs. Since none of them has isolated vertices, each is determined up to isomorphism by its edge image in $G$, which is a set of at most $D$ edges. Therefore $(e(e(G)+D)/D)^D$ is at least this number. Taking $D$-th roots gives $e(G)+\Delta n'/k \ge \frac{\Delta}{2^\Delta k!e^{k+1}}(n')^{k-k/\Delta}$, and the claim follows for large $n$.
-\end{proof}
 
 \section*{Verification and Acknowledgments}
 The language models Gemini 4 Carbon, Gemini 4 Neon, and Claude Opus 5.5 did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject.
